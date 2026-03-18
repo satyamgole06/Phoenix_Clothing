@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phoenix Clothing Store | Premium Fashion in Pune</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;display=swap');
+
+        :root {
+            --primary: #0F0F0F;
+            --accent: #C9A14A;
+        }
+
+        .tail-container {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+
+        .heading-font {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .hero-bg {
+            background-image: linear-gradient(rgba(15, 15, 15, 0.75), rgba(15, 15, 15, 0.85)), url('https://picsum.photos/id/1015/2000/1200');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .section-header {
+            position: relative;
+        }
+
+        .section-header:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background: #C9A14A;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .product-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+        }
+
+        .gallery-img {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .gallery-img:hover {
+            transform: scale(1.08);
+            filter: brightness(1.1);
+        }
+
+        .floating-call {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.08);
+            }
+        }
+
+        .review-card {
+            transition: all 0.3s ease;
+        }
+
+        .review-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #C9A14A;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover:after {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body class="tail-container bg-[#F5F5F5] text-[#0F0F0F] overflow-x-hidden">
+
+    <!-- NAVBAR -->
+    <nav class="bg-[#0F0F0F] text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center gap-x-3">
+                <img src="Logo.png" alt="Phoenix Clothing Store Logo" class="h-20 w-auto" <!-- Adjust height as needed
+                    -->
+                <div>
+                    <span class="heading-font text-2xl font-semibold tracking-tighter">PHOENIX</span>
+                    <span class="block text-[10px] text-[#C9A14A] -mt-1 tracking-[3px]">CLOTHING</span>
+                </div>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-x-9 text-sm font-medium">
+                <a href="#home" onclick="smoothScrollTo('home')" class="nav-link">HOME</a>
+                <a href="#collections" onclick="smoothScrollTo('collections')" class="nav-link">COLLECTIONS</a>
+                <a href="#why" onclick="smoothScrollTo('why')" class="nav-link">WHY US</a>
+                <a href="#reviews" onclick="smoothScrollTo('reviews')" class="nav-link">REVIEWS</a>
+                <a href="#store" onclick="smoothScrollTo('store')" class="nav-link">STORE</a>
+            </div>
+
+            <div class="flex items-center gap-x-4">
+                <a href="tel:07030545347"
+                    class="hidden md:flex items-center gap-x-2 bg-white text-[#0F0F0F] px-6 py-3 rounded-full text-sm font-semibold hover:bg-[#C9A14A] hover:text-white transition-all">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>Call Now</span>
+                </a>
+
+                <!-- Mobile Hamburger -->
+                <button id="mobile-menu-btn" class="md:hidden text-3xl">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#0F0F0F] px-6 py-8 text-white">
+            <div class="flex flex-col gap-y-6 text-lg font-medium">
+                <a href="#home" onclick="toggleMobileMenu()" class="nav-link">Home</a>
+                <a href="#collections" onclick="toggleMobileMenu()" class="nav-link">Collections</a>
+                <a href="#why" onclick="toggleMobileMenu()" class="nav-link">Why Phoenix</a>
+                <a href="#reviews" onclick="toggleMobileMenu()" class="nav-link">Reviews</a>
+                <a href="#store" onclick="toggleMobileMenu()" class="nav-link">Visit Store</a>
+                <a href="tel:07030545347"
+                    class="flex items-center gap-x-3 bg-[#C9A14A] text-[#0F0F0F] justify-center py-4 rounded-2xl font-semibold mt-4">
+                    <i class="fa-solid fa-phone"></i>
+                    CALL 070305 45347
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero-bg h-screen flex items-center relative">
+        <div class="max-w-5xl mx-auto px-6 text-center text-white z-10">
+            <div class="inline-flex items-center gap-x-3 bg-white/10 backdrop-blur-md px-6 py-2 rounded-full mb-8">
+                <div class="w-2 h-2 bg-[#C9A14A] rounded-full animate-pulse"></div>
+                <span class="uppercase tracking-[2px] text-sm font-medium">Karve Nagar, Pune</span>
+            </div>
+
+            <h1 class="heading-font text-6xl md:text-7xl font-semibold leading-none tracking-tighter mb-6">
+                UPGRADE YOUR STYLE<br>WITHOUT OVERPAYING
+            </h1>
+
+            <p class="text-xl md:text-2xl text-white/90 max-w-2xl mx-auto mb-10">
+                Premium Quality Clothing • Affordable Prices • Trusted by Pune Youth
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#store" onclick="smoothScrollTo('store')"
+                    class="bg-[#C9A14A] hover:bg-amber-500 transition-all text-[#0F0F0F] font-semibold text-lg px-10 py-5 rounded-2xl flex items-center gap-x-3">
+                    <i class="fa-solid fa-location-dot"></i>
+                    VISIT STORE TODAY
+                </a>
+
+                <a href="tel:07030545347"
+                    class="border-2 border-white hover:bg-white hover:text-[#0F0F0F] transition-all font-semibold text-lg px-10 py-5 rounded-2xl flex items-center gap-x-3">
+                    <i class="fa-solid fa-phone"></i>
+                    CALL 070305 45347
+                </a>
+            </div>
+
+            <!-- Trust Bar -->
+            <div class="mt-16 flex flex-wrap justify-center gap-x-8 gap-y-6 text-white/80 text-sm">
+                <div class="flex items-center gap-x-2">
+                    <span class="text-3xl">⭐</span>
+                    <div>
+                        <div class="font-semibold text-white">4.9</div>
+                        <div class="text-xs tracking-widest">11 REVIEWS</div>
+                    </div>
+                </div>
+                <div class="h-8 border-l border-white/30"></div>
+                <div class="flex items-center gap-x-2">
+                    <i class="fa-solid fa-shirt text-2xl"></i>
+                    <div class="text-left">
+                        <div class="font-medium">Premium Fabrics</div>
+                        <div class="text-xs">100% Cotton &amp; Blends</div>
+                    </div>
+                </div>
+                <div class="h-8 border-l border-white/30"></div>
+                <div class="flex items-center gap-x-2">
+                    <i class="fa-solid fa-truck text-2xl"></i>
+                    <div class="text-left">
+                        <div class="font-medium">Delivery Available</div>
+                        <div class="text-xs">Across Pune</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div
+            class="absolute bottom-10 left-1/2 hidden md:flex flex-col items-center gap-y-2 text-white/70 text-xs tracking-widest">
+            <div>SCROLL TO EXPLORE</div>
+            <i class="fa-solid fa-chevron-down animate-bounce"></i>
+        </div>
+
+        <!-- Hindi Name -->
+        <div
+            class="absolute bottom-8 right-8 bg-black/60 text-white text-xs px-5 py-2 rounded-xl font-medium hidden lg:block">
+            फिनिक्स क्लोथिंग स्टोर
+        </div>
+    </section>
+
+    <!-- COLLECTIONS SECTION -->
+    <section id="collections" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span
+                    class="px-5 py-2 bg-[#F5F5F5] text-[#C9A14A] rounded-full text-xs font-semibold tracking-widest">NEW
+                    ARRIVALS EVERY WEEK</span>
+                <h2 class="heading-font text-5xl font-semibold mt-4 tracking-tighter">Our Collections</h2>
+                <p class="mt-3 text-lg text-gray-600 max-w-md mx-auto">Premium looks. Everyday prices. Made for Pune’s
+                    style-conscious men.</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div onclick="window.location.href='#store'"
+                    class="product-card cursor-pointer bg-white border border-gray-100 rounded-3xl overflow-hidden">
+                    <img src="pic1.jpg" alt="Phoenix Clothing Store Logo" class="h-55 w-auto" <!-- Adjust height as
+                        needed -->
+
+                    <div class="p-6">
+                        <div class="flex justify-between items-baseline">
+                            <div>
+                                <h3 class="heading-font font-semibold text-2xl">Casual Wear</h3>
+                                <p class="text-sm text-gray-500 mt-1">Oversized tees • Joggers • Hoodies</p>
+                            </div>
+                            <span class="text-[#C9A14A] text-3xl">→</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div onclick="window.location.href='#store'"
+                    class="product-card cursor-pointer bg-white border border-gray-100 rounded-3xl overflow-hidden">
+                    <img src="pic2.jpg" alt="Phoenix Clothing Store Logo" class="h-55 w-auto" <!-- Adjust height as
+                        needed -->
+
+                    <div class="p-6">
+                        <div class="flex justify-between items-baseline">
+                            <div>
+                                <h3 class="heading-font font-semibold text-2xl">Trendy Fashion</h3>
+                                <p class="text-sm text-gray-500 mt-1">Street style • Denim • Shirts</p>
+                            </div>
+                            <span class="text-[#C9A14A] text-3xl">→</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div onclick="window.location.href='#store'"
+                    class="product-card cursor-pointer bg-white border border-gray-100 rounded-3xl overflow-hidden">
+                    <img src="pic3.jpg" alt="Phoenix Clothing Store Logo" class="h-55 w-auto" <!-- Adjust height as
+                        needed -->
+
+                    <div class="p-6">
+                        <div class="flex justify-between items-baseline">
+                            <div>
+                                <h3 class="heading-font font-semibold text-2xl">Premium Picks</h3>
+                                <p class="text-sm text-gray-500 mt-1">Formal • Blazers • Chinos</p>
+                            </div>
+                            <span class="text-[#C9A14A] text-3xl">→</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div onclick="window.location.href='#store'"
+                    class="product-card cursor-pointer bg-white border border-gray-100 rounded-3xl overflow-hidden">
+                    <img src="pic4.jpg" alt="Phoenix Clothing Store Logo" class="h-55 w-auto" <!-- Adjust height as
+                        needed -->
+
+                    <div class="p-6">
+                        <div class="flex justify-between items-baseline">
+                            <div>
+                                <h3 class="heading-font font-semibold text-2xl">Everyday Essentials</h3>
+                                <p class="text-sm text-gray-500 mt-1">Polo • Jeans • Trackpants</p>
+                            </div>
+                            <span class="text-[#C9A14A] text-3xl">→</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="#store" onclick="smoothScrollTo('store')"
+                    class="inline-flex items-center gap-x-3 text-[#C9A14A] font-semibold hover:text-amber-700 transition">
+                    BROWSE ALL IN STORE
+                    <span class="text-2xl">→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section id="why" class="py-20 bg-[#0F0F0F] text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-12 gap-16 items-center">
+                <div class="md:col-span-5">
+                    <span class="uppercase text-[#C9A14A] text-sm font-semibold tracking-widest">NOT JUST ANOTHER
+                        STORE</span>
+                    <h2 class="heading-font text-5xl font-semibold tracking-tighter leading-none mt-4">Why Pune Chooses
+                        Phoenix</h2>
+                    <p class="mt-8 text-gray-400 text-lg max-w-md">
+                        Premium quality that feels like a mall brand, at prices that feel local.
+                    </p>
+                </div>
+
+                <div class="md:col-span-7 grid grid-cols-2 gap-8">
+                    <div class="flex gap-6">
+                        <div
+                            class="w-14 h-14 flex-shrink-0 bg-[#C9A14A]/10 text-[#C9A14A] rounded-2xl flex items-center justify-center text-3xl">
+                            🧵</div>
+                        <div>
+                            <h4 class="font-semibold text-2xl">Premium Fabrics</h4>
+                            <p class="text-gray-400 mt-2">Soft 100% cotton &amp; premium blends that last years</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-6">
+                        <div
+                            class="w-14 h-14 flex-shrink-0 bg-[#C9A14A]/10 text-[#C9A14A] rounded-2xl flex items-center justify-center text-3xl">
+                            ₹</div>
+                        <div>
+                            <h4 class="font-semibold text-2xl">Pocket-Friendly</h4>
+                            <p class="text-gray-400 mt-2">Mall quality at Karve Nagar prices</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-6">
+                        <div
+                            class="w-14 h-14 flex-shrink-0 bg-[#C9A14A]/10 text-[#C9A14A] rounded-2xl flex items-center justify-center text-3xl">
+                            🔥</div>
+                        <div>
+                            <h4 class="font-semibold text-2xl">Latest Trends</h4>
+                            <p class="text-gray-400 mt-2">Fresh drops every week</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-6">
+                        <div
+                            class="w-14 h-14 flex-shrink-0 bg-[#C9A14A]/10 text-[#C9A14A] rounded-2xl flex items-center justify-center text-3xl">
+                            ❤️</div>
+                        <div>
+                            <h4 class="font-semibold text-2xl">LGBTQ+ Friendly</h4>
+                            <p class="text-gray-400 mt-2">Safe &amp; welcoming space for everyone</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="max-w-2xl mx-auto">
+                <h2 class="heading-font text-4xl font-semibold mb-8">Phoenix Clothing Store</h2>
+                <p class="text-lg leading-relaxed text-gray-600">
+                    A trusted fashion destination in Karve Nagar, Pune. We bring premium-quality clothing and stylish
+                    collections to young men who want to look confident every single day — without spending a fortune.
+                </p>
+                <div class="flex justify-center gap-x-8 mt-12 text-sm">
+                    <div class="text-center">
+                        <div class="text-4xl font-semibold text-[#C9A14A]">500+</div>
+                        <div class="text-gray-500">Happy Customers</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-semibold text-[#C9A14A]">4.9</div>
+                        <div class="text-gray-500">Average Rating</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-semibold text-[#C9A14A]">11 PM</div>
+                        <div class="text-gray-500">Open till late</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews" class="py-20 bg-[#F5F5F5]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <span class="text-[#C9A14A] text-5xl">★★★★★</span>
+                <h2 class="heading-font text-5xl font-semibold tracking-tighter mt-4">Real Customers, Real Love</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="review-card bg-white p-8 rounded-3xl shadow-sm">
+                    <div class="flex gap-x-1 text-[#C9A14A] text-2xl mb-6">★★★★★</div>
+                    <p class="italic text-lg">"Best quality clothes in Karve Nagar! The fabric feels so premium yet the
+                        price is unbelievable. Been buying from Phoenix for 2 years now."</p>
+                    <div class="mt-8 flex items-center gap-x-4">
+                        <div class="w-11 h-11 bg-gray-200 rounded-2xl"></div>
+                        <div>
+                            <div class="font-semibold">Rahul Sharma</div>
+                            <div class="text-xs text-gray-500">College Student • Pune</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="review-card bg-white p-8 rounded-3xl shadow-sm">
+                    <div class="flex gap-x-1 text-[#C9A14A] text-2xl mb-6">★★★★★</div>
+                    <p class="italic text-lg">"Affordable pricing with mall-level quality. The variety is insane. My
+                        go-to store for every season!"</p>
+                    <div class="mt-8 flex items-center gap-x-4">
+                        <div class="w-11 h-11 bg-gray-200 rounded-2xl"></div>
+                        <div>
+                            <div class="font-semibold">Aryan Patil</div>
+                            <div class="text-xs text-gray-500">Software Engineer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="review-card bg-white p-8 rounded-3xl shadow-sm">
+                    <div class="flex gap-x-1 text-[#C9A14A] text-2xl mb-6">★★★★★</div>
+                    <p class="italic text-lg">"Excellent service and long-term trust. The staff is super friendly and
+                        helpful. Highly recommended for anyone who wants to upgrade their wardrobe."</p>
+                    <div class="mt-8 flex items-center gap-x-4">
+                        <div class="w-11 h-11 bg-gray-200 rounded-2xl"></div>
+                        <div>
+                            <div class="font-semibold">Vikram Deshmukh</div>
+                            <div class="text-xs text-gray-500">Fashion Enthusiast</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="heading-font text-5xl font-semibold tracking-tighter">Inside Phoenix</h2>
+                <p class="text-gray-500 mt-3">Our store • Our vibe • Our customers</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                <img class="gallery-img aspect-square bg-cover bg-center rounded-3xl" src="img1.jpg"
+                    alt="Phoenix Clothing Store Logo" class="h-35 w-auto">
+                <img class="gallery-img aspect-square bg-cover bg-center rounded-3xl" src="img2.jpg"
+                    alt="Phoenix Clothing Store Logo" class="h-35 w-auto">
+                <img class="gallery-img aspect-square bg-cover bg-center rounded-3xl" src="img3.jpg"
+                    alt="Phoenix Clothing Store Logo" class="h-35 w-auto">
+                <img class="gallery-img aspect-square bg-cover bg-center rounded-3xl" src="img4.jpg"
+                    alt="Phoenix Clothing Store Logo" class="h-55 w-auto">
+                <img class="gallery-img aspect-square bg-cover bg-center rounded-3xl" src="img5.jpg"
+                    alt="Phoenix Clothing Store Logo" class="h-55 w-auto">
+                <img class="gallery-img aspect-square bg-cover bg-center rounded-3xl" src="img6.jpg"
+                    alt="Phoenix Clothing Store Logo" class="h-55 w-auto">
+                <img class="gallery-img aspect-square bg-cover bg-center rounded-3xl" src="img7.jpg"
+                    alt="Phoenix Clothing Store Logo" class="h-55 w-auto">
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCATION &amp; CONTACT -->
+    <section id="store" class="py-20 bg-[#0F0F0F] text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-12 gap-16">
+                <!-- Map -->
+                <div class="lg:col-span-7">
+                    <div class="rounded-3xl overflow-hidden border-8 border-[#C9A14A]">
+                        <iframe
+                            src="https://www.google.com/maps?q=Phoenix+Clothing+Store,+Karve+Nagar,+Pune&amp;output=embed"
+                            width="100%" height="480" style="border:0;" allowfullscreen="" loading="lazy">
+                        </iframe>
+
+                    </div>
+                </div>
+
+                <!-- Info -->
+                <div class="lg:col-span-5 flex flex-col justify-center">
+                    <div class="bg-white/10 backdrop-blur-2xl p-10 rounded-3xl">
+                        <h2 class="heading-font text-4xl font-semibold">Visit Us Today</h2>
+                        <div class="mt-10 space-y-8">
+                            <div>
+                                <div class="flex items-center gap-x-4">
+                                    <i class="fa-solid fa-location-dot text-3xl text-[#C9A14A]"></i>
+                                    <div class="text-sm">
+                                        Nilkanth Chowk, Shop No 15,<br>
+                                        11, Bathe House Karve Nagar,<br>
+                                        Canal Rd, opposite Warje Jakat Naka,<br>
+                                        Warje, Pune, Maharashtra 411052
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <a href="tel:07030545347"
+                                    class="flex items-center gap-x-4 hover:text-[#C9A14A] transition">
+                                    <i class="fa-solid fa-phone text-3xl text-[#C9A14A]"></i>
+                                    <div>
+                                        <div class="font-medium">070305 45347</div>
+                                        <div class="text-xs text-white/60">Call or WhatsApp</div>
+                                    </div>
+                                </a>
+                            </div>
+
+                            <div class="pt-8 border-t border-white/20">
+                                <div class="flex items-center gap-x-4 text-sm">
+                                    <div class="flex-1">
+                                        <div class="font-medium">Open Daily</div>
+                                        <div class="text-[#C9A14A]">Till 11:00 PM</div>
+                                    </div>
+                                    <div class="h-12 border-r border-white/20"></div>
+                                    <div class="flex-1">
+                                        <div class="font-medium">In-store Shopping</div>
+                                        <div class="text-[#C9A14A]">+ Home Delivery</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Nilkanth+Chowk%2C+Karve+Nagar%2C+Pune"
+                            target="_blank"
+                            class="mt-12 block w-full bg-[#C9A14A] text-[#0F0F0F] py-5 text-center font-semibold rounded-2xl hover:bg-amber-300 transition">
+                            GET DIRECTIONS
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="py-28 bg-gradient-to-br from-[#0F0F0F] to-black text-white">
+        <div class="max-w-3xl mx-auto text-center px-6">
+            <h2 class="heading-font text-5xl font-semibold tracking-tighter mb-6">
+                Ready to Upgrade Your Wardrobe?
+            </h2>
+            <p class="text-2xl text-white/80 mb-12">Walk in today. Walk out confident.</p>
+
+            <div class="flex flex-col md:flex-row gap-6 justify-center">
+                <a href="tel:07030545347"
+                    class="flex-1 md:max-w-xs bg-[#C9A14A] text-[#0F0F0F] py-7 text-xl font-semibold rounded-3xl flex items-center justify-center gap-x-4 hover:scale-105 transition">
+                    <i class="fa-solid fa-phone-volume"></i>
+                    CALL NOW
+                </a>
+                <a href="#store" onclick="smoothScrollTo('store')"
+                    class="flex-1 md:max-w-xs border-2 border-white py-7 text-xl font-semibold rounded-3xl flex items-center justify-center gap-x-4 hover:bg-white hover:text-black transition">
+                    VISIT KARVE NAGAR STORE
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#0F0F0F] text-white/70 py-16">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-12 gap-y-12">
+            <div class="md:col-span-5">
+                <div class="flex items-center gap-x-3 mb-8">
+                    <div
+                        class="w-9 h-9 bg-[#C9A14A] rounded-2xl flex items-center justify-center text-[#0F0F0F] text-4xl">
+                        P</div>
+                    <div class="heading-font text-3xl font-semibold tracking-tighter">PHOENIX</div>
+                </div>
+                <p class="text-sm max-w-xs">
+                    Premium Style.<br>Affordable Confidence.<br><span class="text-[#C9A14A]">Karve Nagar, Pune</span>
+                </p>
+            </div>
+
+            <div class="md:col-span-2">
+                <div class="text-xs font-semibold tracking-widest mb-6">QUICK LINKS</div>
+                <div class="flex flex-col gap-y-3 text-sm">
+                    <a href="#collections" onclick="smoothScrollTo('collections')"
+                        class="hover:text-white">Collections</a>
+                    <a href="#why" onclick="smoothScrollTo('why')" class="hover:text-white">Why Us</a>
+                    <a href="#reviews" onclick="smoothScrollTo('reviews')" class="hover:text-white">Reviews</a>
+                </div>
+            </div>
+
+            <div class="md:col-span-2">
+                <div class="text-xs font-semibold tracking-widest mb-6">STORE</div>
+                <div class="text-sm">
+                    Nilkanth Chowk<br>
+                    Karve Nagar, Pune<br>
+                    Maharashtra 411052
+                </div>
+            </div>
+
+            <div class="md:col-span-3">
+                <div class="text-xs font-semibold tracking-widest mb-6">CONNECT</div>
+                <a href="https://instagram.com" target="_blank" class="flex items-center gap-x-3 hover:text-[#C9A14A]">
+                    <i class="fa-brands fa-instagram text-2xl"></i>
+                    <span>@phoenixclothingpune</span>
+                </a>
+                <div class="mt-8 text-xs">
+                    Open Daily till 11 PM<br>
+                    Phone: <a href="tel:07030545347" class="text-white">070305 45347</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center text-[10px] text-white/40 mt-20">
+            © 2026 Phoenix Clothing Store • Made with ❤️ for Pune
+        </div>
+    </footer>
+
+    <!-- FLOATING CALL BUTTON -->
+    <a href="tel:07030545347"
+        class="fixed bottom-8 right-8 z-50 bg-[#C9A14A] text-[#0F0F0F] w-16 h-16 rounded-full shadow-2xl flex items-center justify-center text-3xl floating-call md:hidden">
+        <i class="fa-solid fa-phone"></i>
+    </a>
+
+    <script>
+        // Tailwind script already loaded
+        function initializeTailwind() {
+            // Already configured via CDN
+        }
+
+        // Smooth scroll
+        function smoothScrollTo(section) {
+            const element = document.getElementById(section);
+            if (element) {
+                element.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            }
+            // Close mobile menu if open
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (!mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+            }
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Attach mobile menu button
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            menuBtn.addEventListener('click', toggleMobileMenu);
+
+            // Close mobile menu when clicking links (already handled in onclick)
+
+            // Keyboard escape support
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+
+            // Fake scroll animation for cards
+            const cards = document.querySelectorAll('.product-card, .review-card');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.2 });
+
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+                observer.observe(card);
+            });
+
+            console.log('%c✅ Phoenix Clothing Store website ready. Premium, mobile-first & conversion-optimized.',
+                'color:#C9A14A; font-family:monospace; font-size:12px');
+        });
+    </script>
+</body>
+
+</html>
